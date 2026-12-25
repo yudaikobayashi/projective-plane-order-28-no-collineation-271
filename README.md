@@ -23,4 +23,4 @@ Only the case n = 28 of the corollary is not covered by known results. The cases
 - V. Cigić, A study of the full collineation group of the projective plane of order 26, *Publ. Inst. Math. (Beograd) (N.S.)* 40(54) (1986), 153–159.
 - T. A. Evans and H. B. Mann, On simple difference sets, *Sankhyā* 11 (1951), 357–364.
 - D. R. Hughes, Collineations and generalized incidence matrices, *Trans. Amer. Math. Soc.* 86 (1957), 284–296.
-- E. S. Lander, Symmetric designs and self-dual codes, *J. London Math. Soc. (2)* 24 (1981), 193–204 (not consulted; the norm-parity lemma used in the paper is of this type).
+- E. S. Lander, Symmetric designs and self-dual codes, *J. London Math. Soc. (2)* 24 (1981), 193–204 (abstract read: for an automorphism of odd prime order, its theorem is equivalent to the norm-parity lemma used in the paper, which is therefore not new; see also Lander, *Symmetric Designs: An Algebraic Approach*, Cambridge University Press, 1983, Theorem 3.20(2)).
