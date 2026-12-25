@@ -38,7 +38,7 @@ Let $n<36$ not be a prime power, and let $p>n+1$ be a prime. Then a projective p
 
 For $n=36$ the prime $p=43$ divides $36^2+36+1=1333=31\cdot43$, and we do not know how to treat it.
 
-\emph{Status.} The proof of Theorem~\ref{t:main} rests on a computer search (Section~\ref{s:search}). It was repeated with a second, separately written program, which gives the same counts at every stage. Both programs were written with the same normalisation and by the same means, so they are not fully independent. Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. We found no statement of Theorem~\ref{t:main} or Corollary~\ref{c:small} in the literature we could access, and we make no claim that they are new.
+\emph{Status.} The proof of Theorem~\ref{t:main} rests on a computer search (Section~\ref{s:search}). It was repeated with a second, separately written program, which gives the same counts at every stage. Both programs were written with the same normalisation and by the same means, so they are not fully independent. Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. We did not find Theorem~\ref{t:main} in the literature we searched. It does not follow from the results on cyclic difference sets modulo $813$ (see~\cite{BG}), which concern a group of order $813$ acting regularly. In Corollary~\ref{c:small} only the case $n=28$ is not covered by known results (Section~\ref{s:cor}).
 
 \section{Reduction to a difference family}
 
@@ -98,7 +98,7 @@ The program \texttt{search.cpp} enumerates, for each $s$, all $13$-sets $A\supse
 
 To test that the normalisation loses no family, \texttt{brute.cpp} lists all planar difference families with three blocks of sizes $a>b>c\ge2$ in $\ZZ_p$, for every prime $p\le83$ for which such sizes exist, using only translations ($0$ in each block). For $(p;a,b,c)=(29;5,3,2)$, $(61;7,4,3)$, $(79;7,6,3)$ it finds $8$, $12$, $4$ classes, and for $(53;6,5,2)$, $(71;8,4,2)$, $(79;8,5,2)$, $(83;8,5,3)$ none. In every case \texttt{search.cpp} finds exactly the same classes (\texttt{code/brute\_vs\_search.txt}).
 
-\section{Proof of Corollary~\ref{c:small}}
+\section{Proof of Corollary~\ref{c:small}}\label{s:cor}
 
 The Bruck--Ryser theorem excludes $n=6,14,21,22,30,33$. For the other non-prime-powers $n<36$, a collineation of prime order $p>n+1$ requires $p\mid n^2+n+1$ by Lemma~\ref{l:fpf}. The cases are:
 \begin{center}
@@ -119,19 +119,25 @@ $n$ & $n^2+n+1$ & $p$ & excluded by \\
 \bottomrule
 \end{tabular}
 \end{center}
-\emph{Norm parity}~\cite{K18}: if a collineation of odd prime order $p$ has $R$ point orbits of length $p$, and $q\ne p$ is a prime with $-1\in\langle q\bmod p\rangle$, then $R\,v_q(n)$ is even. In each marked case $v_q(n)=1$, $R=v/p$ is odd, and $-1$ is a power of $q$ modulo $p$.
+\emph{Norm parity}~\cite{K18}: if a collineation of odd prime order $p$ has $R$ point orbits of length $p$, and $q\ne p$ is a prime with $-1\in\langle q\bmod p\rangle$, then $R\,v_q(n)$ is even. In each marked case $v_q(n)=1$, $R=v/p$ is odd, and $-1$ is a power of $q$ modulo $p$. The lemma is of the same kind as the condition of Hughes~\cite[Theorem~3.1]{Hug} and a theorem of Lander~\cite{Lan} (we have not consulted the latter paper).
+
+\emph{Known cases.} All cases of the table except $n=28$ follow from known results: $n=10$, $26$, $34$, $35$ from Hughes~\cite[Theorem~3.1]{Hug} (for $n=26$ see also Cigi\'c~\cite[p.~158]{Cig}), and $n=12$, $15$, $20$, $24$, where $p=n^2+n+1$, from the nonexistence of cyclic planes of these orders~\cite{EM}.
 
 For $n=24$ we have $R=1$, so $\sigma$ acts regularly on the points and the plane is cyclic; there is no cyclic projective plane of order $24$~\cite{EM}.
 
-For $n=28$ the norm-parity lemma does not apply: $v_2(28)=2$ is even, and $7$ has order $135$ modulo $271$, so $-1\notin\langle7\bmod271\rangle$.
+For $n=28$ the norm-parity lemma does not apply: $v_2(28)=2$ is even, and $7$ has order $135$ modulo $271$, so $-1\notin\langle7\bmod271\rangle$. Hughes' condition~\cite[Theorem~3.1]{Hug} is also satisfied.
 
 \section*{Files}
 \texttt{code/search.cpp} (the search), \texttt{code/run.sh} (the full run), \texttt{code/results.txt} (per-chunk output), \texttt{code/classes.py} (classes of families, used for the controls), \texttt{code/recheck.cpp} and \texttt{code/stage\_counts.txt} (the re-check), \texttt{code/brute.cpp} and \texttt{code/brute\_vs\_search.txt} (the comparison with brute force).
 
 \begin{thebibliography}{9}
+\bibitem{BG} L.~D.~Baumert and D.~M.~Gordon, On the existence of cyclic difference sets with small parameters, 2003, arXiv:math/0304502.
 \bibitem{BR} R.~H.~Bruck and H.~J.~Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.
+\bibitem{Cig} V.~Cigi\'c, A study of the full collineation group of the projective plane of order 26, \emph{Publ. Inst. Math. (Beograd) (N.S.)} 40(54) (1986), 153--159.
 \bibitem{EM} T.~A.~Evans and H.~B.~Mann, On simple difference sets, \emph{Sankhy\=a} 11 (1951), 357--364.
+\bibitem{Hug} D.~R.~Hughes, Collineations and generalized incidence matrices, \emph{Trans. Amer. Math. Soc.} 86 (1957), 284--296.
 \bibitem{K18} Y.~Kobayashi, A projective plane of order 18 admits no collineation of order 17, preprint (2026), \url{https://github.com/yudaikobayashi/finite-projective-plane-order-18}, norm-parity lemma.
+\bibitem{Lan} E.~S.~Lander, Symmetric designs and self-dual codes, \emph{J. London Math. Soc. (2)} 24 (1981), 193--204.
 \end{thebibliography}
 
 \end{document}
